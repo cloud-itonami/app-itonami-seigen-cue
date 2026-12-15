@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-seigen-cue
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.seigencueconstraintgovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-seigen-cue")
+  (:iri-base "https://itonami.cloud/ns/seigen-cue-constraint-governance#")
+
+  (class :seigen-cue-constraint-governance/SeigenPolicyArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:seigen-cue-constraint-governance/DomainGovernedArtifact])
+    (:primary-key :seigen-cue-constraint-governance/entityId)
+    (:required [:seigen-cue-constraint-governance/entityId :seigen-cue-constraint-governance/policyId :seigen-cue-constraint-governance/version :seigen-cue-constraint-governance/provider :seigen-cue-constraint-governance/product :seigen-cue-constraint-governance/baselineDate :seigen-cue-constraint-governance/isImmutable])
+    (:invariant "A SeigenPolicyArtifact with isImmutable=true must not have its version, provider, or product fields modified after creation.")
+    (:meaning "governed-artifact"))
+
+  (class :seigen-cue-constraint-governance/SeigenDidActor
+    (:extends [:kotoba/Resource])
+    (:implements [:seigen-cue-constraint-governance/DomainGovernedArtifact])
+    (:primary-key :seigen-cue-constraint-governance/entityId)
+    (:required [:seigen-cue-constraint-governance/entityId :seigen-cue-constraint-governance/didIdentifier :seigen-cue-constraint-governance/actorRole :seigen-cue-constraint-governance/mcpEndpoint :seigen-cue-constraint-governance/cliCommand :seigen-cue-constraint-governance/lastActiveAt])
+    (:invariant "Every ConstraintRule must belong to exactly one SeigenPolicyArtifact and must have a non-empty cueExpression.")
+    (:meaning "enforcement-unit"))
+
+  (class :seigen-cue-constraint-governance/ConstraintRule
+    (:extends [:kotoba/Resource])
+    (:implements [:seigen-cue-constraint-governance/DomainGovernedArtifact])
+    (:primary-key :seigen-cue-constraint-governance/entityId)
+    (:required [:seigen-cue-constraint-governance/entityId :seigen-cue-constraint-governance/ruleName :seigen-cue-constraint-governance/ruleType :seigen-cue-constraint-governance/limitValue :seigen-cue-constraint-governance/isEnforced :seigen-cue-constraint-governance/cueExpression])
+    (:invariant "A SeigenDidActor must have a valid didIdentifier matching the did:web pattern and must not be shared across multiple governance domains.")
+    (:meaning "governance-actor"))
+
+  (class :seigen-cue-constraint-governance/GraphPersistenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:seigen-cue-constraint-governance/DomainGovernedArtifact])
+    (:primary-key :seigen-cue-constraint-governance/entityId)
+    (:required [:seigen-cue-constraint-governance/entityId :seigen-cue-constraint-governance/cypherTemplate :seigen-cue-constraint-governance/graphNodeId :seigen-cue-constraint-governance/lastUpsertedAt :seigen-cue-constraint-governance/readCount])
+    (:invariant "A LintViolation with isResolved=false must have a buildExitCode of 1 and must be linked to exactly one ConstraintRule.")
+    (:meaning "compliance-signal"))
+
+  (class :seigen-cue-constraint-governance/LintViolation
+    (:extends [:kotoba/Resource])
+    (:implements [:seigen-cue-constraint-governance/DomainGovernedArtifact])
+    (:primary-key :seigen-cue-constraint-governance/entityId)
+    (:required [:seigen-cue-constraint-governance/entityId :seigen-cue-constraint-governance/violationCode :seigen-cue-constraint-governance/severity :seigen-cue-constraint-governance/detectedAt :seigen-cue-constraint-governance/buildExitCode :seigen-cue-constraint-governance/isResolved])
+    (:invariant "A GraphPersistenceRecord must reference a valid cypherTemplate path and must be linked to exactly one SeigenPolicyArtifact.")
+    (:meaning "storage-boundary"))
+
+  (relation :seigen-cue-constraint-governance/policyContainsConstraintRule
+    (:from :seigen-cue-constraint-governance/SeigenPolicyArtifact)
+    (:to :seigen-cue-constraint-governance/ConstraintRule)
+    (:foreign-key :seigen-cue-constraint-governance/entityId))
+
+  (relation :seigen-cue-constraint-governance/didActorIssuedPolicy
+    (:from :seigen-cue-constraint-governance/SeigenDidActor)
+    (:to :seigen-cue-constraint-governance/SeigenPolicyArtifact)
+    (:foreign-key :seigen-cue-constraint-governance/entityId))
+
+  (relation :seigen-cue-constraint-governance/policyPersistedInGraph
+    (:from :seigen-cue-constraint-governance/SeigenPolicyArtifact)
+    (:to :seigen-cue-constraint-governance/GraphPersistenceRecord)
+    (:foreign-key :seigen-cue-constraint-governance/entityId))
+
+  (relation :seigen-cue-constraint-governance/constraintRuleTriggeredViolation
+    (:from :seigen-cue-constraint-governance/ConstraintRule)
+    (:to :seigen-cue-constraint-governance/LintViolation)
+    (:foreign-key :seigen-cue-constraint-governance/entityId))
+
+  (relation :seigen-cue-constraint-governance/didActorDetectedViolation
+    (:from :seigen-cue-constraint-governance/SeigenDidActor)
+    (:to :seigen-cue-constraint-governance/LintViolation)
+    (:foreign-key :seigen-cue-constraint-governance/entityId))
+
+  (action :seigen-cue-constraint-governance/upsert-seigen-policy
+    (:target :seigen-cue-constraint-governance/SeigenPolicyArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions."))
+
+  (action :seigen-cue-constraint-governance/lint-seigen-constraints
+    (:target :seigen-cue-constraint-governance/ConstraintRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches."))
+
+  (action :seigen-cue-constraint-governance/resolve-lint-violation
+    (:target :seigen-cue-constraint-governance/LintViolation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a detected lint violation as resolved after remediation, recording the resolution timestamp."))
+
+  (action :seigen-cue-constraint-governance/register-did-actor
+    (:target :seigen-cue-constraint-governance/SeigenDidActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new DID actor with its MCP endpoint and CLI command configuration for constraint governance operations."))
+
+  (action :seigen-cue-constraint-governance/read-graph-policy
+    (:target :seigen-cue-constraint-governance/GraphPersistenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter."))
+
+)
