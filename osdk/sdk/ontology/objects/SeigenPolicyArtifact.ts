@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConstraintRule } from './ConstraintRule.js';
-import type { SeigenDidActor } from './SeigenDidActor.js';
 import type { GraphPersistenceRecord } from './GraphPersistenceRecord.js';
+import type { SeigenDidActor } from './SeigenDidActor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,23 +22,27 @@ import type {
 export namespace SeigenPolicyArtifact {
   export type PropertyKeys =
     | 'baselineDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
+    | 'isActive'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
     | 'policyId'
-    | 'product'
-    | 'provider'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'version';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly constraintRules: ConstraintRule.ObjectSet;
-    readonly graphRecords: GraphPersistenceRecord.ObjectSet;
-    readonly issuingActor: $SingleLinkAccessor<SeigenDidActor>;
+    readonly persistenceRecords: GraphPersistenceRecord.ObjectSet;
+    readonly registeredBy: $SingleLinkAccessor<SeigenDidActor>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -46,6 +52,12 @@ export namespace SeigenPolicyArtifact {
      *   display name: 'BaselineDate'
      */
     readonly baselineDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +91,21 @@ export namespace SeigenPolicyArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'IsActive'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +115,9 @@ export namespace SeigenPolicyArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'Product'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly product: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Provider'
-     */
-    readonly provider: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +166,7 @@ export interface SeigenPolicyArtifact extends $ObjectTypeDefinition {
     strictProps: SeigenPolicyArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeigenPolicyArtifact';
-    description: 'A versioned CUE policy artifact defining hard limits and immutability rules for a provider-product pair, persisted in graph storage via Cypher.';
+    description: 'A versioned CUE policy artifact defining hard limits and immutability rules for a Cloudflare Pipelines product surface.';
     displayName: 'Seigen Policy Artifact';
     icon: {
       type: 'blueprint';
@@ -157,15 +175,17 @@ export interface SeigenPolicyArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       constraintRules: $ObjectMetadata.Link<ConstraintRule, true>;
-      graphRecords: $ObjectMetadata.Link<GraphPersistenceRecord, true>;
-      issuingActor: $ObjectMetadata.Link<SeigenDidActor, false>;
+      persistenceRecords: $ObjectMetadata.Link<GraphPersistenceRecord, true>;
+      registeredBy: $ObjectMetadata.Link<SeigenDidActor, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,6 +197,12 @@ export interface SeigenPolicyArtifact extends $ObjectTypeDefinition {
        *   display name: 'BaselineDate'
        */
       baselineDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +236,21 @@ export interface SeigenPolicyArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'IsActive'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +260,9 @@ export interface SeigenPolicyArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Product'
+       *   display name: 'RepositoryAnchorId'
        */
-      product: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Provider'
-       */
-      provider: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

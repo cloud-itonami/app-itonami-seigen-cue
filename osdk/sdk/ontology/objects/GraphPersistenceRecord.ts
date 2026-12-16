@@ -17,15 +17,19 @@ import type {
 
 export namespace GraphPersistenceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cypherTemplate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'graphNodeId'
-    | 'lastUpsertedAt'
-    | 'readCount'
+    | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'persistedAt'
+    | 'relationshipCount'
+    | 'repositoryAnchorId'
+    | 'success'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +38,12 @@ export namespace GraphPersistenceRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +83,39 @@ export namespace GraphPersistenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GraphNodeId'
+     *   display name: 'NodeCount'
      */
-    readonly graphNodeId: $PropType['string'] | undefined;
+    readonly nodeCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpsertedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpsertedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReadCount'
+     *   display name: 'PersistedAt'
      */
-    readonly readCount: $PropType['integer'] | undefined;
+    readonly persistedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelationshipCount'
+     */
+    readonly relationshipCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Success'
+     */
+    readonly success: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface GraphPersistenceRecord extends $ObjectTypeDefinition {
     strictProps: GraphPersistenceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GraphPersistenceRecord';
-    description: 'A Cypher graph storage record representing a persisted policy artifact or constraint rule in the graph database.';
+    description: 'A record of a Cypher upsert operation that persisted a policy artifact into graph storage.';
     displayName: 'Graph Persistence Record';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface GraphPersistenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       persistedPolicy: $ObjectMetadata.Link<SeigenPolicyArtifact, false>;
@@ -151,6 +179,12 @@ export interface GraphPersistenceRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +224,39 @@ export interface GraphPersistenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GraphNodeId'
+       *   display name: 'NodeCount'
        */
-      graphNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpsertedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpsertedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadCount'
+       *   display name: 'PersistedAt'
        */
-      readCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      persistedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelationshipCount'
+       */
+      relationshipCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Success'
+       */
+      success: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

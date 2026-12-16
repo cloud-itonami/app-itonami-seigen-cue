@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace lintSeigenConstraints {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    cueExpression: {
-      displayName: 'CueExpression';
+    detectedAt: {
+      displayName: 'DetectedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,28 +53,40 @@ export namespace lintSeigenConstraints {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
+    isResolved: {
+      displayName: 'IsResolved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    limitValue: {
-      displayName: 'LimitValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    ruleName: {
-      displayName: 'RuleName';
+    message: {
+      displayName: 'Message';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleType: {
-      displayName: 'RuleType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    resolvedByActorId: {
+      displayName: 'ResolvedByActorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,15 +101,23 @@ export namespace lintSeigenConstraints {
       nullable: false;
       type: 'string';
     };
+    violationCode: {
+      displayName: 'ViolationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.
+   * Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cueExpression?: ActionParam.PrimitiveType<'string'> | null;
+    readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +127,29 @@ export namespace lintSeigenConstraints {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly limitValue: ActionParam.PrimitiveType<'integer'>;
+    readonly message: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly resolvedByActorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly violationCode: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.
+     * Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: lintSeigenConstraints.Params,
@@ -132,32 +164,36 @@ export namespace lintSeigenConstraints {
 }
 
 /**
- * Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.
+ * Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cueExpression]
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
- * @param {ActionParam.PrimitiveType<"integer">} limitValue
- * @param {ActionParam.PrimitiveType<"string">} ruleName
- * @param {ActionParam.PrimitiveType<"string">} ruleType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} message
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [resolvedByActorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} violationCode
  */
 export interface lintSeigenConstraints extends ActionDefinition<lintSeigenConstraints.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'lintSeigenConstraints';
-    description: 'Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.';
+    description: 'Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.';
     displayName: 'Lint Seigen Constraints';
     modifiedEntities: {
-      ConstraintRule: {
+      LintViolation: {
         created: true;
         modified: false;
       };

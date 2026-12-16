@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace readGraphPolicy {
+export namespace persistPolicyToGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +53,41 @@ export namespace readGraphPolicy {
       nullable: false;
       type: 'string';
     };
-    graphNodeId: {
-      displayName: 'GraphNodeId';
+    nodeCount: {
+      displayName: 'NodeCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    lastUpsertedAt: {
-      displayName: 'LastUpsertedAt';
+    persistedAt: {
+      displayName: 'PersistedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    readCount: {
-      displayName: 'ReadCount';
+    relationshipCount: {
+      displayName: 'RelationshipCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    success: {
+      displayName: 'Success';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace readGraphPolicy {
   };
 
   /**
-   * Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.
+   * Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cypherTemplate: ActionParam.PrimitiveType<'string'>;
@@ -95,11 +121,17 @@ export namespace readGraphPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly graphNodeId: ActionParam.PrimitiveType<'string'>;
+    readonly nodeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly lastUpsertedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly readCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly persistedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly relationshipCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly success: ActionParam.PrimitiveType<'boolean'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +141,71 @@ export namespace readGraphPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.
+     * Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: readGraphPolicy.Params,
+      args: persistPolicyToGraph.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<readGraphPolicy.Params>,
+      args: ReadonlyArray<persistPolicyToGraph.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.
+ * Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cypherTemplate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} graphNodeId
- * @param {ActionParam.PrimitiveType<"timestamp">} lastUpsertedAt
- * @param {ActionParam.PrimitiveType<"integer">} [readCount]
+ * @param {ActionParam.PrimitiveType<"integer">} [nodeCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} persistedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [relationshipCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} success
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface readGraphPolicy extends ActionDefinition<readGraphPolicy.Signatures> {
+export interface persistPolicyToGraph extends ActionDefinition<persistPolicyToGraph.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'readGraphPolicy';
-    description: 'Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.';
-    displayName: 'Read Graph Policy';
+    apiName: 'persistPolicyToGraph';
+    description: 'Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.';
+    displayName: 'Persist Policy to Graph';
     modifiedEntities: {
       GraphPersistenceRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: readGraphPolicy.ParamsDefinition;
-    rid: 'ri.action.read-graph-policy';
+    parameters: persistPolicyToGraph.ParamsDefinition;
+    rid: 'ri.action.persist-policy-to-graph';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'read-graph-policy';
+    unsanitizedApiName: 'persist-policy-to-graph';
 
-    signatures: readGraphPolicy.Signatures;
+    signatures: persistPolicyToGraph.Signatures;
   };
-  apiName: 'readGraphPolicy';
+  apiName: 'persistPolicyToGraph';
   type: 'action';
-  unsanitizedApiName: 'read-graph-policy';
+  unsanitizedApiName: 'persist-policy-to-graph';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const readGraphPolicy: readGraphPolicy = {
-  apiName: 'readGraphPolicy',
+export const persistPolicyToGraph: persistPolicyToGraph = {
+  apiName: 'persistPolicyToGraph',
   type: 'action',
-  unsanitizedApiName: 'read-graph-policy',
+  unsanitizedApiName: 'persist-policy-to-graph',
   osdkMetadata: $osdkMetadata,
 };

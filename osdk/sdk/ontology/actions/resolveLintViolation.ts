@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveLintViolation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildExitCode: {
-      displayName: 'BuildExitCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,10 +59,34 @@ export namespace resolveLintViolation {
       nullable: true;
       type: 'boolean';
     };
-    severity: {
-      displayName: 'Severity';
+    message: {
+      displayName: 'Message';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    resolvedByActorId: {
+      displayName: 'ResolvedByActorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +110,10 @@ export namespace resolveLintViolation {
   };
 
   /**
-   * Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.
+   * Marks a lint violation as resolved and records the DID actor responsible for the resolution.
    */
   export interface Params {
-    readonly buildExitCode?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +129,15 @@ export namespace resolveLintViolation {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly severity: ActionParam.PrimitiveType<'string'>;
+    readonly message: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly resolvedByActorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace resolveLintViolation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.
+     * Marks a lint violation as resolved and records the DID actor responsible for the resolution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveLintViolation.Params,
@@ -132,13 +164,13 @@ export namespace resolveLintViolation {
 }
 
 /**
- * Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.
+ * Marks a lint violation as resolved and records the DID actor responsible for the resolution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [buildExitCode]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -146,7 +178,11 @@ export namespace resolveLintViolation {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} severity
+ * @param {ActionParam.PrimitiveType<"string">} message
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [resolvedByActorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} violationCode
@@ -154,7 +190,7 @@ export namespace resolveLintViolation {
 export interface resolveLintViolation extends ActionDefinition<resolveLintViolation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveLintViolation';
-    description: 'Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.';
+    description: 'Marks a lint violation as resolved and records the DID actor responsible for the resolution.';
     displayName: 'Resolve Lint Violation';
     modifiedEntities: {
       LintViolation: {

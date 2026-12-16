@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-seigen-cue under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objSeigenPolicyArtifact = defineObject({
   apiName: "SeigenPolicyArtifact",
   displayName: "Seigen Policy Artifact",
   pluralDisplayName: "Seigen Policy Artifacts",
-  description: "A versioned CUE policy artifact defining hard limits and immutability rules for a provider-product pair, persisted in graph storage via Cypher.",
+  description: "A versioned CUE policy artifact defining hard limits and immutability rules for a Cloudflare Pipelines product surface.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,38 +136,16 @@ export const objSeigenPolicyArtifact = defineObject({
     entityId: str(),
     policyId: str(),
     version: str(),
-    provider: str(),
-    product: str(),
     baselineDate: ts(),
-    isImmutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSeigenDidActor = defineObject({
-  apiName: "SeigenDidActor",
-  displayName: "Seigen DID Actor",
-  pluralDisplayName: "Seigen DID Actors",
-  description: "A Decentralized Identifier actor that issues, signs, and enforces constraint governance decisions via CLI or MCP interface.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    didIdentifier: str(),
-    actorRole: str(),
-    mcpEndpoint: str(),
-    cliCommand: str(),
-    lastActiveAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,7 +155,7 @@ export const objConstraintRule = defineObject({
   apiName: "ConstraintRule",
   displayName: "Constraint Rule",
   pluralDisplayName: "Constraint Rules",
-  description: "A single CUE-defined hard limit or immutability rule extracted from a policy artifact, evaluated during lint and build phases.",
+  description: "An individual hard limit or immutability rule extracted from a CUE policy artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,36 +163,17 @@ export const objConstraintRule = defineObject({
     entityId: str(),
     ruleName: str(),
     ruleType: str(),
-    limitValue: int(),
-    isEnforced: bool(),
-    cueExpression: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGraphPersistenceRecord = defineObject({
-  apiName: "GraphPersistenceRecord",
-  displayName: "Graph Persistence Record",
-  pluralDisplayName: "Graph Persistence Records",
-  description: "A Cypher graph storage record representing a persisted policy artifact or constraint rule in the graph database.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cypherTemplate: str(),
-    graphNodeId: str(),
-    lastUpsertedAt: ts(),
-    readCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    limitValue: dbl(),
+    isImmutable: bool(),
+    cuePath: str(),
+    severity: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +183,79 @@ export const objLintViolation = defineObject({
   apiName: "LintViolation",
   displayName: "Lint Violation",
   pluralDisplayName: "Lint Violations",
-  description: "A recorded violation detected by the seigen-cue-lint CI linter, causing a build error exit code.",
+  description: "A detected violation of a constraint rule during CUE linting, surfaced as a build error.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     violationCode: str(),
-    severity: str(),
+    message: str(),
     detectedAt: ts(),
-    buildExitCode: int(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    resolvedByActorId: str(),
+    resolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSeigenDidActor = defineObject({
+  apiName: "SeigenDidActor",
+  displayName: "Seigen DID Actor",
+  pluralDisplayName: "Seigen DID Actors",
+  description: "A Decentralized Identifier (DID) actor registered to perform constraint governance operations.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    didIdentifier: str(),
+    displayName: str(),
+    registeredAt: ts(),
+    isActive: bool(),
+    actorRole: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGraphPersistenceRecord = defineObject({
+  apiName: "GraphPersistenceRecord",
+  displayName: "Graph Persistence Record",
+  pluralDisplayName: "Graph Persistence Records",
+  description: "A record of a Cypher upsert operation that persisted a policy artifact into graph storage.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cypherTemplate: str(),
+    persistedAt: ts(),
+    success: bool(),
+    nodeCount: int(),
+    relationshipCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -223,37 +284,60 @@ export const linkPolicyContainsConstraintRule = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDidActorIssuedPolicy = defineLink({
-  apiName: "didActorIssuedPolicy",
+export const linkConstraintRuleTriggeredLintViolation = defineLink({
+  apiName: "constraintRuleTriggeredLintViolation",
   one: {
-    object: objSeigenDidActor,
+    object: objConstraintRule,
     metadata: {
-      apiName: "issuedPolicies",
-      displayName: "issuedPolicies",
-      pluralDisplayName: "issuedPolicies",
+      apiName: "lintViolations",
+      displayName: "lintViolations",
+      pluralDisplayName: "lintViolations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSeigenPolicyArtifact,
+    object: objLintViolation,
     metadata: {
-      apiName: "issuingActor",
-      displayName: "issuingActor",
-      pluralDisplayName: "issuingActor",
+      apiName: "sourceRule",
+      displayName: "sourceRule",
+      pluralDisplayName: "sourceRule",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPolicyPersistedInGraph = defineLink({
-  apiName: "policyPersistedInGraph",
+export const linkSeigenDidActorResolvedLintViolation = defineLink({
+  apiName: "seigenDidActorResolvedLintViolation",
+  one: {
+    object: objSeigenDidActor,
+    metadata: {
+      apiName: "resolvedViolations",
+      displayName: "resolvedViolations",
+      pluralDisplayName: "resolvedViolations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLintViolation,
+    metadata: {
+      apiName: "resolvedBy",
+      displayName: "resolvedBy",
+      pluralDisplayName: "resolvedBy",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSeigenPolicyArtifactPersistedViaGraphRecord = defineLink({
+  apiName: "seigenPolicyArtifactPersistedViaGraphRecord",
   one: {
     object: objSeigenPolicyArtifact,
     metadata: {
-      apiName: "graphRecords",
-      displayName: "graphRecords",
-      pluralDisplayName: "graphRecords",
+      apiName: "persistenceRecords",
+      displayName: "persistenceRecords",
+      pluralDisplayName: "persistenceRecords",
       visibility: "NORMAL",
     },
   },
@@ -269,63 +353,86 @@ export const linkPolicyPersistedInGraph = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkConstraintRuleTriggeredViolation = defineLink({
-  apiName: "constraintRuleTriggeredViolation",
+export const linkSeigenDidActorRegisteredPolicyArtifact = defineLink({
+  apiName: "seigenDidActorRegisteredPolicyArtifact",
   one: {
-    object: objConstraintRule,
+    object: objSeigenDidActor,
     metadata: {
-      apiName: "violations",
-      displayName: "violations",
-      pluralDisplayName: "violations",
+      apiName: "registeredPolicies",
+      displayName: "registeredPolicies",
+      pluralDisplayName: "registeredPolicies",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLintViolation,
+    object: objSeigenPolicyArtifact,
     metadata: {
-      apiName: "triggeringRule",
-      displayName: "triggeringRule",
-      pluralDisplayName: "triggeringRule",
+      apiName: "registeredBy",
+      displayName: "registeredBy",
+      pluralDisplayName: "registeredBy",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDidActorDetectedViolation = defineLink({
-  apiName: "didActorDetectedViolation",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "seigenCueConstraintGovernanceToRepositoryAnchor",
   one: {
-    object: objSeigenDidActor,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "detectedViolations",
-      displayName: "detectedViolations",
-      pluralDisplayName: "detectedViolations",
+      apiName: "seigenCueConstraintGovernanceGovernedRecords",
+      displayName: "seigenCueConstraintGovernanceGovernedRecords",
+      pluralDisplayName: "seigenCueConstraintGovernanceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLintViolation,
+    object: objSeigenPolicyArtifact,
     metadata: {
-      apiName: "detectingActor",
-      displayName: "detectingActor",
-      pluralDisplayName: "detectingActor",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "seigenCueConstraintGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "seigenCueConstraintGovernanceDomainItems",
+      displayName: "seigenCueConstraintGovernanceDomainItems",
+      pluralDisplayName: "seigenCueConstraintGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeigenPolicyArtifact,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionUpsertSeigenPolicy = defineCreateObjectAction({
   objectType: objSeigenPolicyArtifact,
   apiName: "upsert-seigen-policy",
   displayName: "Upsert Seigen Policy",
-  description: "Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.",
+  description: "Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     policyId: reqStr(),
     version: reqStr(),
-    provider: reqStr(),
+    baselineDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -335,16 +442,16 @@ export const actionUpsertSeigenPolicy = defineCreateObjectAction({
 });
 
 export const actionLintSeigenConstraints = defineCreateObjectAction({
-  objectType: objConstraintRule,
+  objectType: objLintViolation,
   apiName: "lint-seigen-constraints",
   displayName: "Lint Seigen Constraints",
-  description: "Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.",
+  description: "Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ruleName: reqStr(),
-    ruleType: reqStr(),
-    limitValue: reqInt(),
+    violationCode: reqStr(),
+    message: reqStr(),
+    detectedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,12 +464,12 @@ export const actionResolveLintViolation = defineCreateObjectAction({
   objectType: objLintViolation,
   apiName: "resolve-lint-violation",
   displayName: "Resolve Lint Violation",
-  description: "Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.",
+  description: "Marks a lint violation as resolved and records the DID actor responsible for the resolution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     violationCode: reqStr(),
-    severity: reqStr(),
+    message: reqStr(),
     detectedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -376,13 +483,13 @@ export const actionRegisterDidActor = defineCreateObjectAction({
   objectType: objSeigenDidActor,
   apiName: "register-did-actor",
   displayName: "Register DID Actor",
-  description: "Registers a new DID actor with its MCP endpoint and CLI command configuration for constraint governance operations.",
+  description: "Registers a new DID actor for constraint governance operations with a specified role.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     didIdentifier: reqStr(),
-    actorRole: reqStr(),
-    mcpEndpoint: reqStr(),
+    displayName: reqStr(),
+    registeredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,17 +498,17 @@ export const actionRegisterDidActor = defineCreateObjectAction({
   },
 });
 
-export const actionReadGraphPolicy = defineCreateObjectAction({
+export const actionPersistPolicyToGraph = defineCreateObjectAction({
   objectType: objGraphPersistenceRecord,
-  apiName: "read-graph-policy",
-  displayName: "Read Graph Policy",
-  description: "Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.",
+  apiName: "persist-policy-to-graph",
+  displayName: "Persist Policy to Graph",
+  description: "Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     cypherTemplate: reqStr(),
-    graphNodeId: reqStr(),
-    lastUpsertedAt: reqTs(),
+    persistedAt: reqTs(),
+    success: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

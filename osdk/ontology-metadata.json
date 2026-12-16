@@ -2,500 +2,8 @@
   "actionTypes": {
     "lint-seigen-constraints": {
       "apiName": "lint-seigen-constraints",
-      "description": "Evaluates all constraint rules against current build inputs and produces LintViolation records for any hard-limit breaches.",
+      "description": "Runs the CUE linter against a policy artifact and records any detected violations as LintViolation objects.",
       "displayName": "Lint Seigen Constraints",
-      "operations": [
-        {
-          "objectTypeApiName": "ConstraintRule",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "cueExpression": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CueExpression",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnforced",
-          "required": false,
-          "typeClasses": []
-        },
-        "limitValue": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LimitValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleName",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.lint-seigen-constraints",
-      "status": "ACTIVE"
-    },
-    "read-graph-policy": {
-      "apiName": "read-graph-policy",
-      "description": "Retrieves a persisted policy artifact from graph storage using the Cypher read template and increments the read counter.",
-      "displayName": "Read Graph Policy",
-      "operations": [
-        {
-          "objectTypeApiName": "GraphPersistenceRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "cypherTemplate": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CypherTemplate",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "graphNodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GraphNodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastUpsertedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpsertedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "readCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReadCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.read-graph-policy",
-      "status": "ACTIVE"
-    },
-    "register-did-actor": {
-      "apiName": "register-did-actor",
-      "description": "Registers a new DID actor with its MCP endpoint and CLI command configuration for constraint governance operations.",
-      "displayName": "Register DID Actor",
-      "operations": [
-        {
-          "objectTypeApiName": "SeigenDidActor",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actorRole": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorRole",
-          "required": true,
-          "typeClasses": []
-        },
-        "cliCommand": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CliCommand",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lastActiveAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastActiveAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "mcpEndpoint": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "McpEndpoint",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-did-actor",
-      "status": "ACTIVE"
-    },
-    "resolve-lint-violation": {
-      "apiName": "resolve-lint-violation",
-      "description": "Marks a detected lint violation as resolved after remediation, recording the resolution timestamp.",
-      "displayName": "Resolve Lint Violation",
       "operations": [
         {
           "objectTypeApiName": "LintViolation",
@@ -503,12 +11,12 @@
         }
       ],
       "parameters": {
-        "buildExitCode": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BuildExitCode",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -619,13 +127,640 @@
           "required": false,
           "typeClasses": []
         },
-        "severity": {
+        "message": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Severity",
+          "displayName": "Message",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedByActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResolvedByActorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "violationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ViolationCode",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.lint-seigen-constraints",
+      "status": "ACTIVE"
+    },
+    "persist-policy-to-graph": {
+      "apiName": "persist-policy-to-graph",
+      "description": "Executes a Cypher upsert template to persist a policy artifact into graph storage and records the outcome.",
+      "displayName": "Persist Policy to Graph",
+      "operations": [
+        {
+          "objectTypeApiName": "GraphPersistenceRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "cypherTemplate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CypherTemplate",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "nodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "persistedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PersistedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "relationshipCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RelationshipCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "success": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Success",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.persist-policy-to-graph",
+      "status": "ACTIVE"
+    },
+    "register-did-actor": {
+      "apiName": "register-did-actor",
+      "description": "Registers a new DID actor for constraint governance operations with a specified role.",
+      "displayName": "Register DID Actor",
+      "operations": [
+        {
+          "objectTypeApiName": "SeigenDidActor",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorRole": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorRole",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-did-actor",
+      "status": "ACTIVE"
+    },
+    "resolve-lint-violation": {
+      "apiName": "resolve-lint-violation",
+      "description": "Marks a lint violation as resolved and records the DID actor responsible for the resolution.",
+      "displayName": "Resolve Lint Violation",
+      "operations": [
+        {
+          "objectTypeApiName": "LintViolation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "message": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Message",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedByActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResolvedByActorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +796,7 @@
     },
     "upsert-seigen-policy": {
       "apiName": "upsert-seigen-policy",
-      "description": "Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.",
+      "description": "Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.",
       "displayName": "Upsert Seigen Policy",
       "operations": [
         {
@@ -676,6 +811,15 @@
           },
           "description": "",
           "displayName": "BaselineDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -768,12 +912,30 @@
             }
           }
         },
-        "isImmutable": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsImmutable",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -786,22 +948,13 @@
           "required": true,
           "typeClasses": []
         },
-        "product": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Product",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "provider": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Provider",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-seigen-cue under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConstraintRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,10 +1111,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "violations",
+          "apiName": "lintViolations",
           "cardinality": "MANY",
-          "displayName": "violations",
-          "linkTypeRid": "ri.ConstraintRule.constraint-rule-triggered-violation.LintViolation",
+          "displayName": "lintViolations",
+          "linkTypeRid": "ri.ConstraintRule.constraint-rule-triggered-lint-violation.LintViolation",
           "objectTypeApiName": "LintViolation",
           "status": "ACTIVE"
         }
@@ -978,7 +1123,7 @@
         "aliases": [],
         "apiName": "ConstraintRule",
         "datasources": [],
-        "description": "A single CUE-defined hard limit or immutability rule extracted from a policy artifact, evaluated during lint and build phases.",
+        "description": "An individual hard limit or immutability rule extracted from a CUE policy artifact.",
         "displayName": "Constraint Rule",
         "icon": {
           "color": "#2D72D2",
@@ -988,6 +1133,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstraintRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1000,12 +1157,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cueExpression": {
+          "cuePath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CueExpression",
-            "rid": "ri.ConstraintRule.cueExpression",
+            "displayName": "CuePath",
+            "rid": "ri.ConstraintRule.cuePath",
             "status": {
               "type": "active"
             },
@@ -1060,12 +1217,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "isImmutable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.ConstraintRule.isEnforced",
+            "displayName": "IsImmutable",
+            "rid": "ri.ConstraintRule.isImmutable",
             "status": {
               "type": "active"
             },
@@ -1074,10 +1231,34 @@
           },
           "limitValue": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "LimitValue",
             "rid": "ri.ConstraintRule.limitValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstraintRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstraintRule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1102,6 +1283,18 @@
             },
             "displayName": "RuleType",
             "rid": "ri.ConstraintRule.ruleType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.ConstraintRule.severity",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1335,7 @@
     "GraphPersistenceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,7 +1348,7 @@
           "cardinality": "ONE",
           "displayName": "persistedPolicy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeigenPolicyArtifact.policy-persisted-in-graph.GraphPersistenceRecord",
+          "linkTypeRid": "ri.SeigenPolicyArtifact.seigen-policy-artifact-persisted-via-graph-record.GraphPersistenceRecord",
           "objectTypeApiName": "SeigenPolicyArtifact",
           "status": "ACTIVE"
         }
@@ -1164,7 +1357,7 @@
         "aliases": [],
         "apiName": "GraphPersistenceRecord",
         "datasources": [],
-        "description": "A Cypher graph storage record representing a persisted policy artifact or constraint rule in the graph database.",
+        "description": "A record of a Cypher upsert operation that persisted a policy artifact into graph storage.",
         "displayName": "Graph Persistence Record",
         "icon": {
           "color": "#2D72D2",
@@ -1174,6 +1367,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphPersistenceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1246,36 +1451,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "graphNodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GraphNodeId",
-            "rid": "ri.GraphPersistenceRecord.graphNodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastUpsertedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpsertedAt",
-            "rid": "ri.GraphPersistenceRecord.lastUpsertedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "readCount": {
+          "nodeCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ReadCount",
-            "rid": "ri.GraphPersistenceRecord.readCount",
+            "displayName": "NodeCount",
+            "rid": "ri.GraphPersistenceRecord.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphPersistenceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "persistedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PersistedAt",
+            "rid": "ri.GraphPersistenceRecord.persistedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relationshipCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RelationshipCount",
+            "rid": "ri.GraphPersistenceRecord.relationshipCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphPersistenceRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "success": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Success",
+            "rid": "ri.GraphPersistenceRecord.success",
             "status": {
               "type": "active"
             },
@@ -1316,7 +1557,7 @@
     "LintViolation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1325,20 +1566,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "triggeringRule",
+          "apiName": "sourceRule",
           "cardinality": "ONE",
-          "displayName": "triggeringRule",
+          "displayName": "sourceRule",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConstraintRule.constraint-rule-triggered-violation.LintViolation",
+          "linkTypeRid": "ri.ConstraintRule.constraint-rule-triggered-lint-violation.LintViolation",
           "objectTypeApiName": "ConstraintRule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "detectingActor",
+          "apiName": "resolvedBy",
           "cardinality": "ONE",
-          "displayName": "detectingActor",
+          "displayName": "resolvedBy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeigenDidActor.did-actor-detected-violation.LintViolation",
+          "linkTypeRid": "ri.SeigenDidActor.seigen-did-actor-resolved-lint-violation.LintViolation",
           "objectTypeApiName": "SeigenDidActor",
           "status": "ACTIVE"
         }
@@ -1347,7 +1588,7 @@
         "aliases": [],
         "apiName": "LintViolation",
         "datasources": [],
-        "description": "A recorded violation detected by the seigen-cue-lint CI linter, causing a build error exit code.",
+        "description": "A detected violation of a constraint rule during CUE linting, surfaced as a build error.",
         "displayName": "Lint Violation",
         "icon": {
           "color": "#2D72D2",
@@ -1357,12 +1598,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildExitCode": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BuildExitCode",
-            "rid": "ri.LintViolation.buildExitCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LintViolation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1453,12 +1694,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severity": {
+          "message": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Severity",
-            "rid": "ri.LintViolation.severity",
+            "displayName": "Message",
+            "rid": "ri.LintViolation.message",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LintViolation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LintViolation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.LintViolation.resolvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedByActorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResolvedByActorId",
+            "rid": "ri.LintViolation.resolvedByActorId",
             "status": {
               "type": "active"
             },
@@ -1511,7 +1800,7 @@
     "SeigenDidActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1520,19 +1809,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "issuedPolicies",
+          "apiName": "resolvedViolations",
           "cardinality": "MANY",
-          "displayName": "issuedPolicies",
-          "linkTypeRid": "ri.SeigenDidActor.did-actor-issued-policy.SeigenPolicyArtifact",
-          "objectTypeApiName": "SeigenPolicyArtifact",
+          "displayName": "resolvedViolations",
+          "linkTypeRid": "ri.SeigenDidActor.seigen-did-actor-resolved-lint-violation.LintViolation",
+          "objectTypeApiName": "LintViolation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "detectedViolations",
+          "apiName": "registeredPolicies",
           "cardinality": "MANY",
-          "displayName": "detectedViolations",
-          "linkTypeRid": "ri.SeigenDidActor.did-actor-detected-violation.LintViolation",
-          "objectTypeApiName": "LintViolation",
+          "displayName": "registeredPolicies",
+          "linkTypeRid": "ri.SeigenDidActor.seigen-did-actor-registered-policy-artifact.SeigenPolicyArtifact",
+          "objectTypeApiName": "SeigenPolicyArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1540,7 +1829,7 @@
         "aliases": [],
         "apiName": "SeigenDidActor",
         "datasources": [],
-        "description": "A Decentralized Identifier actor that issues, signs, and enforces constraint governance decisions via CLI or MCP interface.",
+        "description": "A Decentralized Identifier (DID) actor registered to perform constraint governance operations.",
         "displayName": "Seigen DID Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1562,12 +1851,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cliCommand": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CliCommand",
-            "rid": "ri.SeigenDidActor.cliCommand",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeigenDidActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1592,6 +1881,18 @@
             },
             "displayName": "DidIdentifier",
             "rid": "ri.SeigenDidActor.didIdentifier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.SeigenDidActor.displayName",
             "status": {
               "type": "active"
             },
@@ -1646,24 +1947,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastActiveAt",
-            "rid": "ri.SeigenDidActor.lastActiveAt",
+            "displayName": "IsActive",
+            "rid": "ri.SeigenDidActor.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mcpEndpoint": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "McpEndpoint",
-            "rid": "ri.SeigenDidActor.mcpEndpoint",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeigenDidActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.SeigenDidActor.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeigenDidActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1704,7 +2029,7 @@
     "SeigenPolicyArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1721,20 +2046,38 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "issuingActor",
+          "apiName": "persistenceRecords",
+          "cardinality": "MANY",
+          "displayName": "persistenceRecords",
+          "linkTypeRid": "ri.SeigenPolicyArtifact.seigen-policy-artifact-persisted-via-graph-record.GraphPersistenceRecord",
+          "objectTypeApiName": "GraphPersistenceRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "registeredBy",
           "cardinality": "ONE",
-          "displayName": "issuingActor",
+          "displayName": "registeredBy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeigenDidActor.did-actor-issued-policy.SeigenPolicyArtifact",
+          "linkTypeRid": "ri.SeigenDidActor.seigen-did-actor-registered-policy-artifact.SeigenPolicyArtifact",
           "objectTypeApiName": "SeigenDidActor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "graphRecords",
-          "cardinality": "MANY",
-          "displayName": "graphRecords",
-          "linkTypeRid": "ri.SeigenPolicyArtifact.policy-persisted-in-graph.GraphPersistenceRecord",
-          "objectTypeApiName": "GraphPersistenceRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seigen-cue-constraint-governance-to-repository-anchor.SeigenPolicyArtifact",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seigen-cue-constraint-governance-to-canonical-parent.SeigenPolicyArtifact",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1742,7 +2085,7 @@
         "aliases": [],
         "apiName": "SeigenPolicyArtifact",
         "datasources": [],
-        "description": "A versioned CUE policy artifact defining hard limits and immutability rules for a provider-product pair, persisted in graph storage via Cypher.",
+        "description": "A versioned CUE policy artifact defining hard limits and immutability rules for a Cloudflare Pipelines product surface.",
         "displayName": "Seigen Policy Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1758,6 +2101,18 @@
             },
             "displayName": "BaselineDate",
             "rid": "ri.SeigenPolicyArtifact.baselineDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeigenPolicyArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1824,12 +2179,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.SeigenPolicyArtifact.isImmutable",
+            "displayName": "IsActive",
+            "rid": "ri.SeigenPolicyArtifact.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.SeigenPolicyArtifact.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeigenPolicyArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1848,24 +2227,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "product": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Product",
-            "rid": "ri.SeigenPolicyArtifact.product",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "provider": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Provider",
-            "rid": "ri.SeigenPolicyArtifact.provider",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeigenPolicyArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1914,54 +2281,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seigenCueConstraintGovernanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "seigenCueConstraintGovernanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.seigen-cue-constraint-governance-to-repository-anchor.SeigenPolicyArtifact",
+          "objectTypeApiName": "SeigenPolicyArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "seigenCueConstraintGovernanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "seigenCueConstraintGovernanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.seigen-cue-constraint-governance-to-canonical-parent.SeigenPolicyArtifact",
+          "objectTypeApiName": "SeigenPolicyArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSeigenCue",
-    "description": "Ontology for DID-actor-driven constraint governance over Cloudflare Pipelines policy artifacts, enforcing CUE-defined hard limits and immutability rules persisted in graph storage.",
+    "description": "Ontology for governing Cloudflare Pipelines hard limits and immutability rules via CUE policy artifacts, DID-identified actors, and graph-persisted constraint records with lint-driven violation resolu",
     "displayName": "Seigen Constraint Governance Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-seigen-cue-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
