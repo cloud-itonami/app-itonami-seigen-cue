@@ -18,25 +18,35 @@ import type {
 
 export namespace ConstraintRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cueExpression'
+    | 'cuePath'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
+    | 'isImmutable'
     | 'limitValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleName'
     | 'ruleType'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly lintViolations: LintViolation.ObjectSet;
     readonly parentPolicy: $SingleLinkAccessor<SeigenPolicyArtifact>;
-    readonly violations: LintViolation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +56,9 @@ export namespace ConstraintRule {
     /**
      *   property status: active
      *
-     *   display name: 'CueExpression'
+     *   display name: 'CuePath'
      */
-    readonly cueExpression: $PropType['string'] | undefined;
+    readonly cuePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +86,27 @@ export namespace ConstraintRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'IsImmutable'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly isImmutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LimitValue'
      */
-    readonly limitValue: $PropType['integer'] | undefined;
+    readonly limitValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +119,12 @@ export namespace ConstraintRule {
      *   display name: 'RuleType'
      */
     readonly ruleType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ConstraintRule extends $ObjectTypeDefinition {
     strictProps: ConstraintRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstraintRule';
-    description: 'A single CUE-defined hard limit or immutability rule extracted from a policy artifact, evaluated during lint and build phases.';
+    description: 'An individual hard limit or immutability rule extracted from a CUE policy artifact.';
     displayName: 'Constraint Rule';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface ConstraintRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      lintViolations: $ObjectMetadata.Link<LintViolation, true>;
       parentPolicy: $ObjectMetadata.Link<SeigenPolicyArtifact, false>;
-      violations: $ObjectMetadata.Link<LintViolation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +204,9 @@ export interface ConstraintRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CueExpression'
+       *   display name: 'CuePath'
        */
-      cueExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      cuePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +234,27 @@ export interface ConstraintRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'IsImmutable'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LimitValue'
        */
-      limitValue: $PropertyDef<'integer', 'nullable', 'single'>;
+      limitValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +267,12 @@ export interface ConstraintRule extends $ObjectTypeDefinition {
        *   display name: 'RuleType'
        */
       ruleType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

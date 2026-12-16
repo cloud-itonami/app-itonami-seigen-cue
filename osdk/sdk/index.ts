@@ -1,6 +1,6 @@
 export {
   lintSeigenConstraints,
-  readGraphPolicy,
+  persistPolicyToGraph,
   registerDidActor,
   resolveLintViolation,
   upsertSeigenPolicy,
@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConstraintRule,
+  RepositoryAnchor,
   GraphPersistenceRecord,
   LintViolation,
+  SekaiShushuDomain,
   SeigenDidActor,
   SeigenPolicyArtifact,
 } from './ontology/objects.js';

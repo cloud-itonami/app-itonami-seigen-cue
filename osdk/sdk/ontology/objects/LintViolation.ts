@@ -18,7 +18,7 @@ import type {
 
 export namespace LintViolation {
   export type PropertyKeys =
-    | 'buildExitCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'detectedAt'
     | 'egressPermitted'
@@ -26,23 +26,27 @@ export namespace LintViolation {
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'severity'
+    | 'message'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
+    | 'resolvedByActorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'violationCode';
 
   export interface Links {
-    readonly detectingActor: $SingleLinkAccessor<SeigenDidActor>;
-    readonly triggeringRule: $SingleLinkAccessor<ConstraintRule>;
+    readonly resolvedBy: $SingleLinkAccessor<SeigenDidActor>;
+    readonly sourceRule: $SingleLinkAccessor<ConstraintRule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildExitCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly buildExitCode: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +92,33 @@ export namespace LintViolation {
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'Message'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly message: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedByActorId'
+     */
+    readonly resolvedByActorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface LintViolation extends $ObjectTypeDefinition {
     strictProps: LintViolation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LintViolation';
-    description: 'A recorded violation detected by the seigen-cue-lint CI linter, causing a build error exit code.';
+    description: 'A detected violation of a constraint rule during CUE linting, surfaced as a build error.';
     displayName: 'Lint Violation';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface LintViolation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      detectingActor: $ObjectMetadata.Link<SeigenDidActor, false>;
-      triggeringRule: $ObjectMetadata.Link<ConstraintRule, false>;
+      resolvedBy: $ObjectMetadata.Link<SeigenDidActor, false>;
+      sourceRule: $ObjectMetadata.Link<ConstraintRule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +192,9 @@ export interface LintViolation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildExitCode'
+       *   display name: 'CanonicalTargetId'
        */
-      buildExitCode: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +240,33 @@ export interface LintViolation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'Message'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      message: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedByActorId'
+       */
+      resolvedByActorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

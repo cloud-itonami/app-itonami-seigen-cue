@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SeigenPolicyArtifact } from './SeigenPolicyArtifact.js';
 import type { LintViolation } from './LintViolation.js';
+import type { SeigenPolicyArtifact } from './SeigenPolicyArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +19,24 @@ import type {
 export namespace SeigenDidActor {
   export type PropertyKeys =
     | 'actorRole'
-    | 'cliCommand'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didIdentifier'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActiveAt'
-    | 'mcpEndpoint'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly detectedViolations: LintViolation.ObjectSet;
-    readonly issuedPolicies: SeigenPolicyArtifact.ObjectSet;
+    readonly registeredPolicies: SeigenPolicyArtifact.ObjectSet;
+    readonly resolvedViolations: LintViolation.ObjectSet;
   }
 
   export interface Props {
@@ -46,9 +49,9 @@ export namespace SeigenDidActor {
     /**
      *   property status: active
      *
-     *   display name: 'CliCommand'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cliCommand: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +64,12 @@ export namespace SeigenDidActor {
      *   display name: 'DidIdentifier'
      */
     readonly didIdentifier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +97,27 @@ export namespace SeigenDidActor {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'IsActive'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'McpEndpoint'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mcpEndpoint: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface SeigenDidActor extends $ObjectTypeDefinition {
     strictProps: SeigenDidActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeigenDidActor';
-    description: 'A Decentralized Identifier actor that issues, signs, and enforces constraint governance decisions via CLI or MCP interface.';
+    description: 'A Decentralized Identifier (DID) actor registered to perform constraint governance operations.';
     displayName: 'Seigen DID Actor';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface SeigenDidActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      detectedViolations: $ObjectMetadata.Link<LintViolation, true>;
-      issuedPolicies: $ObjectMetadata.Link<SeigenPolicyArtifact, true>;
+      registeredPolicies: $ObjectMetadata.Link<SeigenPolicyArtifact, true>;
+      resolvedViolations: $ObjectMetadata.Link<LintViolation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +191,9 @@ export interface SeigenDidActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CliCommand'
+       *   display name: 'CanonicalTargetId'
        */
-      cliCommand: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +206,12 @@ export interface SeigenDidActor extends $ObjectTypeDefinition {
        *   display name: 'DidIdentifier'
        */
       didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +239,27 @@ export interface SeigenDidActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'IsActive'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'McpEndpoint'
+       *   display name: 'OntologyVerificationState'
        */
-      mcpEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

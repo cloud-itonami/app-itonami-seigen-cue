@@ -14,8 +14,14 @@ export namespace upsertSeigenPolicy {
     baselineDate: {
       displayName: 'BaselineDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,11 +53,23 @@ export namespace upsertSeigenPolicy {
       nullable: false;
       type: 'string';
     };
-    isImmutable: {
-      displayName: 'IsImmutable';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     policyId: {
       displayName: 'PolicyId';
@@ -59,16 +77,10 @@ export namespace upsertSeigenPolicy {
       nullable: false;
       type: 'string';
     };
-    product: {
-      displayName: 'Product';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    provider: {
-      displayName: 'Provider';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,12 @@ export namespace upsertSeigenPolicy {
   };
 
   /**
-   * Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.
+   * Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.
    */
   export interface Params {
-    readonly baselineDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly baselineDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +121,15 @@ export namespace upsertSeigenPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly policyId: ActionParam.PrimitiveType<'string'>;
 
-    readonly product?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly provider: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace upsertSeigenPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.
+     * Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: upsertSeigenPolicy.Params,
@@ -140,22 +156,24 @@ export namespace upsertSeigenPolicy {
 }
 
 /**
- * Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.
+ * Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [baselineDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} baselineDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} policyId
- * @param {ActionParam.PrimitiveType<"string">} [product]
- * @param {ActionParam.PrimitiveType<"string">} provider
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} version
@@ -163,7 +181,7 @@ export namespace upsertSeigenPolicy {
 export interface upsertSeigenPolicy extends ActionDefinition<upsertSeigenPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'upsertSeigenPolicy';
-    description: 'Creates or updates a versioned policy artifact in graph storage using the Cypher upsert template, enforcing immutability on locked versions.';
+    description: 'Creates or updates a versioned Seigen policy artifact with CUE-defined hard limits and immutability rules.';
     displayName: 'Upsert Seigen Policy';
     modifiedEntities: {
       SeigenPolicyArtifact: {
